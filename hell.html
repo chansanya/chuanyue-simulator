@@ -42,6 +42,8 @@
   .stat.hp .val{color:var(--accent2);}
   .stat.hp.low .val{color:var(--accent);animation:pulse 1.2s infinite;}
   .stat.hp.crit .val{color:#ff3b2f;animation:pulse .6s infinite;}
+  .stat.money.poor .val{color:#b87a2c;}
+  .stat.money.broke .val{color:#ff6b3a;animation:pulse .8s infinite;}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
   .bar{height:3px;background:rgba(90,70,50,.4);border-radius:2px;margin-top:3px;overflow:hidden;}
   .bar i{display:block;height:100%;transition:width .4s ease;}
@@ -173,7 +175,7 @@ const GOLDEN = {
   insight:  {name:"识人", tier:"adv"}
 };
 
-let state, flags, status, expose, queue, step, logLines, usedOnce, dead;
+let state, flags, status, expose, queue, step, logLines, usedOnce, dead, poorStreak;
 
 function clamp(v){ return Math.max(0, Math.min(MAXV, v)); }
 
@@ -189,6 +191,7 @@ function init(){
   status = { office:0, army:0, royal:0 };
   expose = 0;
   dead = null;
+  poorStreak = 0;
   logLines = [];
   step = 0;
   usedOnce = new Set();
@@ -312,6 +315,11 @@ function statCard(k){
     if(v <= 25) cls += " crit";
     else if(v <= 50) cls += " low";
   }
+  if(k === "money"){
+    cls += " money";
+    if(v <= 0) cls += " broke";
+    else if(v <= 15) cls += " poor";
+  }
   const barCls = k === "hp" ? "hp" : (k === "money" ? "money" : (k === "fame" ? "fame" : "guan"));
   return `<div class="${cls}">
     <div class="name">${STATS[k].name}</div>
@@ -423,7 +431,31 @@ function render(){
       applyEff(c.eff);
       logLines.push(`「${c.t}」 ${c.r}`);
 
-      // 气血归零 → 死
+      // ===== 地狱规则：没钱先算饿（优先于伤病判定）=====
+      if(!dead && state.money <= 0){
+        poorStreak++;
+        const base = 10 + Math.floor(Math.random()*7);
+        const extra = state.hp < 40 ? 8 : 0;
+        const loss = base + extra;
+        state.hp = clamp(state.hp - loss);
+        logLines.push(`<span class="down">身无分文，忍饥挨饿 · 气血 -${loss}${extra?'（身子已虚，加倍损耗）':''}</span>`);
+
+        if(poorStreak >= 3){
+          dead = {
+            cause: `你已经连着几天没吃上一顿饱饭了。钱财尽空，米缸见底，能当的都当了，能借的都借遍了。\n第 ${step+1} 段之后，你倒在别人的屋檐下，再也没能起来。`,
+            type: "饥寒而亡"
+          };
+        } else if(state.hp <= 0){
+          dead = {
+            cause: `你身无分文，饿了几天，又冷又病。\n第 ${step+1} 段之后，你没能再睁开眼。`,
+            type: "饥寒而亡"
+          };
+        }
+      } else if(!dead){
+        poorStreak = 0;
+      }
+
+      // ===== 地狱规则：气血归零 → 死 =====
       if(state.hp <= 0 && !dead){
         dead = {
           cause: `你的身体撑不住了。多年的伤病、劳累、饥寒，一起压了下来。\n你倒在了第 ${step+1} 段之后，再也没能起来。`,
