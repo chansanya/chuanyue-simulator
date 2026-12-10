@@ -94,9 +94,18 @@
   .choice.danger .hint{color:#a86a6a;}
   .log{
     margin-top:12px;font-size:12.5px;color:#8a7a64;line-height:1.8;
-    max-height:100px;overflow-y:auto;border-top:1px dashed var(--line);padding-top:8px;
+    max-height:110px;overflow-y:auto;border-top:1px dashed var(--line);padding-top:8px;
+    scrollbar-width:thin;scrollbar-color:#4a3d2e transparent;
   }
   .log div{margin-bottom:2px;}
+  /* 深色滚动条 */
+  .log::-webkit-scrollbar{width:6px;}
+  .log::-webkit-scrollbar-track{background:transparent;}
+  .log::-webkit-scrollbar-thumb{
+    background:#4a3d2e;border-radius:3px;
+  }
+  .log::-webkit-scrollbar-thumb:hover{background:#6b5540;}
+  .log::-webkit-scrollbar-corner{background:transparent;}
   .log .up{color:var(--accent2);}
   .log .down{color:var(--accent);}
   .log .gl{color:#a88ac4;}
@@ -343,7 +352,9 @@ function renderBadges(ev){
 
 function renderLog(){
   if(!logLines.length) return "";
-  return `<div class="log">${logLines.slice(-5).map(l=>`<div>${l}</div>`).join("")}</div>`;
+  // 最新在最上面
+  const recent = logLines.slice(-5).reverse();
+  return `<div class="log">${recent.map(l=>`<div>${l}</div>`).join("")}</div>`;
 }
 
 function render(){
