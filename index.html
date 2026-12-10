@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>穿越模拟器 · 盛世门第</title>
+<style>
+  :root{
+    --ink:#2b2118; --paper:#f4ecd8; --paper2:#ebe0c6; --line:#c9b78e;
+    --accent:#8c2f24; --gold:#a8842c; --dim:#8a7857;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;
+    background:radial-gradient(circle at 20% 10%, #5a4a35 0%, #2f2618 60%, #1c1610 100%);
+    font-family:"Songti SC","SimSun","STSong",serif;
+    color:var(--ink);display:flex;justify-content:center;
+    padding:40px 16px 60px;
+  }
+  .wrap{width:100%;max-width:680px;}
+  h1{
+    text-align:center;font-size:30px;letter-spacing:10px;font-weight:normal;
+    color:#e8dcc0;margin:0 0 8px;
+  }
+  .sub{text-align:center;color:#b8a887;font-size:13px;letter-spacing:3px;margin-bottom:36px;}
+  .card{
+    display:block;text-decoration:none;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:4px;
+    padding:24px 26px;margin-bottom:20px;position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 60px rgba(180,150,100,.18);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.6), inset 0 0 60px rgba(180,150,100,.22);}
+  .card::before{
+    content:"";position:absolute;inset:6px;
+    border:1px solid rgba(140,110,70,.25);pointer-events:none;
+  }
+  .card h2{font-size:20px;letter-spacing:4px;font-weight:normal;margin:0 0 10px;color:var(--accent);}
+  .card p{font-size:14px;line-height:1.9;margin:0 0 10px;color:#4a3d2e;}
+  .card .meta{font-size:12px;color:var(--dim);letter-spacing:1px;}
+  .card.dark{
+    background:linear-gradient(180deg,#1e1813 0%,#16120e 100%);
+    border-color:#4a3d2e;color:#d8cfc0;
+  }
+  .card.dark::before{border-color:rgba(120,90,60,.18);}
+  .card.dark h2{color:#b8463a;text-shadow:0 0 16px rgba(140,31,31,.45);}
+  .card.dark p{color:#9a8a74;}
+  .card.dark .meta{color:#6b5a48;}
+  footer{text-align:center;color:#6b5a48;font-size:12px;letter-spacing:1px;margin-top:20px;line-height:2;}
+  footer a{color:#8a7a5c;text-decoration:none;border-bottom:1px dotted #6b5a48;}
+  footer a:hover{color:#b8a887;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>穿 越 模 拟 器</h1>
+  <p class="sub">盛世太平 · 门第森严 · 你从一无所有开始</p>
+
+  <a class="card" href="normal.html">
+    <h2>普 通 版</h2>
+    <p>26 段人生，18 岁到 72 岁。三条进阶线：官场、军旅、皇亲。四种基础金手指 + 三种高级金手指，用多了会露馅。</p>
+    <div class="meta">285 个事件 · 10 档结局 · 开局固定</div>
+  </a>
+
+  <a class="card dark" href="hell.html">
+    <h2>地 狱 版</h2>
+    <p>气血归零即死，走错一步就没了。大量无解事件，只能挑伤害最小的。保守能活但平庸，敢赌可能一步登天，也可能死得很难看。</p>
+    <div class="meta">174 个事件 · 57 个必死选项 · 死亡率最高 98%</div>
+  </a>
+
+  <footer>
+    两个版本都可反复重来 · 每局体验不同<br>
+    <a href="https://github.com/chansanya/chuanyue-simulator" target="_blank" rel="noopener">查看源码</a>
+  </footer>
+</div>
+</body>
+</html>
